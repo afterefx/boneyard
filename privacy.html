@@ -5,7 +5,7 @@
   <script>(function(){var s=localStorage.getItem('boneyard-theme');if(s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}());</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Boneyard</title>
-  <meta name="description" content="Boneyard privacy policy. All data is stored locally on your device. We collect nothing." />
+  <meta name="description" content="Boneyard privacy policy. No accounts and no tracking. Data stays on your device unless you share a game." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -35,11 +35,11 @@
 
   <div class="page-header">
     <h1>Privacy Policy</h1>
-    <p>Last updated: June 2025</p>
+    <p>Last updated: December 2026</p>
   </div>
 
   <div class="callout" style="margin-bottom:32px;">
-    <strong>Short version:</strong> Boneyard does not collect, transmit, or share any personal data. Everything stays on your device.
+    <strong>Short version:</strong> Boneyard has no accounts and collects no personal data for us to use or sell. Your games stay on your device, except one you choose to share for scoring together, which our server keeps for about a day.
   </div>
 
   <div class="prose">
@@ -49,7 +49,7 @@
     <p>If you have questions about this policy, you can reach us through the app store listing for your platform.</p>
 
     <h2>2. Data we collect</h2>
-    <p><strong>We collect nothing.</strong> Boneyard does not collect, transmit, store on any server, or share any personal information. The app has no analytics, no crash-reporting service, no advertising SDK, and no backend server.</p>
+    <p><strong>Unless you share a game, nothing leaves your device.</strong> The app has no accounts, no analytics, no crash-reporting service, and no advertising SDK.</p>
 
     <p>The only data the app handles is the game data you create yourself:</p>
     <ul>
@@ -57,36 +57,45 @@
       <li>Game records (round scores, game status, completion dates)</li>
       <li>App preferences (theme selection)</li>
     </ul>
-    <p>All of this data is stored exclusively on your device using the platform's local database (SwiftData on iOS, Room on Android). It never leaves your device.</p>
+    <p>This data is stored on your device using the platform's local database (SwiftData on iOS, Room on Android).</p>
+
+    <p><strong>Shared scoring</strong> is optional. When you share a game so others can score from their own phones, or join one, our server stores what the phones need to stay in step:</p>
+    <ul>
+      <li>The names, colors and avatars of the players in that game</li>
+      <li>That game's round and scores</li>
+      <li>Random codes that tell the phones apart. They are not linked to you or your device</li>
+    </ul>
+    <p>Anyone with the game's code can see that game's player names and standings. We delete a shared game about a day after the host last had it open, or right away if the host stops sharing.</p>
 
     <h2>3. Device permissions</h2>
-    <p>Boneyard does not request any device permissions. The app does not access your:</p>
+    <p>On iOS, Boneyard asks to use the camera if you choose to scan a shared game's QR code. The picture is only used to read the code and is never saved or sent. On Android, Google Play services does the scanning, so the app itself needs no camera access. You can always type the code instead.</p>
+    <p>The app does not access your:</p>
     <ul>
-      <li>Camera or photo library</li>
+      <li>Photo library</li>
       <li>Contacts</li>
       <li>Location</li>
       <li>Microphone</li>
-      <li>Network / internet connection</li>
       <li>Notifications</li>
     </ul>
 
     <h2>4. Internet access</h2>
-    <p>Boneyard is fully offline. The app does not make any network requests. It will function identically whether or not your device has internet connectivity.</p>
+    <p>Only shared scoring uses the internet. Everything else in the app works the same with or without a connection.</p>
 
     <h2>5. Third-party services</h2>
-    <p>Boneyard does not integrate any third-party analytics, advertising, crash reporting, or cloud services. There are no SDKs from any third party included in the app.</p>
+    <p>Shared games are stored with <a href="https://supabase.com/privacy">Supabase</a>, our hosting provider, on servers in the United States. Like any web host, it sees the IP address of phones that connect. On Android, QR codes are scanned by <a href="https://policies.google.com/privacy">Google Play services</a>, which may collect diagnostic data under Google's own policy.</p>
+    <p>Boneyard uses no third-party analytics, advertising, or crash reporting.</p>
     <p>The app is distributed through the Apple App Store and Google Play Store. Those platforms' own privacy policies apply to the download and purchase process, but are independent of the app itself.</p>
 
     <h2>6. Children's privacy</h2>
-    <p>Because Boneyard collects no personal information whatsoever, it presents no privacy risk to users of any age, including children under 13.</p>
+    <p>Boneyard asks for no personal information and has no accounts. Player names can be nicknames, and we suggest using them for children when you share a game.</p>
 
     <h2>7. Data deletion</h2>
-    <p>All game data lives on your device. You can delete it at any time in two ways:</p>
+    <p>You can delete the game data on your device at any time in two ways:</p>
     <ul>
       <li><strong>In-app reset:</strong> Open Settings (gear icon) and tap <em>Reset All Application Data</em> to permanently erase all players, games, and scores.</li>
       <li><strong>Uninstall:</strong> Deleting the app from your device removes all data associated with it.</li>
     </ul>
-    <p>Because no data is ever sent to us, we have no data to delete on our end.</p>
+    <p>Shared games on our server are deleted when the host taps <em>Stop Sharing</em>, abandons or deletes the game, or resets the app, and otherwise about a day after the host last had them open.</p>
 
     <h2>8. Data backup</h2>
     <p>Your device's built-in backup system (iCloud Backup on iOS, Google Backup on Android) may include the app's local database as part of a full device backup. This is controlled entirely by your device settings and is not something Boneyard initiates or manages.</p>
@@ -111,7 +120,7 @@
     <a href="how-to-play.html">How to Play</a>
     <a href="privacy.html">Privacy Policy</a>
   </div>
-  <p>© 2025 Boneyard. All data stays on your device.</p>
+  <p>© 2025 Boneyard. Your data stays on your device unless you share a game.</p>
 </footer>
 
 <script>
