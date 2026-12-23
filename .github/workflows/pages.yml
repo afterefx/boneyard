@@ -6,6 +6,10 @@ on:
     paths:
       - '*.html'
       - '*.css'
+      - '*.js'
+      - '*.svg'
+      - 'fonts/**'
+      - 'screenshots/**'
   workflow_dispatch:
 
 permissions:

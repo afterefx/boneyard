@@ -2,347 +2,143 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <script>(function(){var s=localStorage.getItem('boneyard-theme');if(s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}());</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to Play — Boneyard</title>
-  <meta name="description" content="Learn the rules of Off-the-Spinner dominoes — the 4-player domino game tracked by the Boneyard app." />
+  <script>(function(){var s=null;try{s=localStorage.getItem('boneyard-theme');}catch(e){}if(s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}());</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to play Off-the-Spinner dominoes | Boneyard</title>
+  <meta name="description" content="The rules of Off-the-Spinner, a domino game for four players and fourteen rounds, from the makers of the Boneyard app." />
+  <meta name="theme-color" content="#2F7D3B" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preload" href="fonts/hanken_grotesk.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="style.css" />
+  <script src="site.js" defer></script>
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="index.html">
-      <div class="nav-domino" aria-hidden="true">
-        <div class="nav-domino-half"><div class="pip"></div><span></span><div class="pip"></div><div class="pip"></div><span></span><div class="pip"></div><div class="pip"></div><span></span><div class="pip"></div></div>
-        <div style="height:1px;background:rgba(26,26,26,0.3);width:80%;"></div>
-        <div class="nav-domino-half"><span></span><span></span><div class="pip"></div><span></span><div class="pip"></div><span></span><div class="pip"></div><span></span><span></span></div>
-      </div>
-      Boneyard
-    </a>
-    <a class="nav-link" href="index.html">Home</a>
-    <a class="nav-link active" href="how-to-play.html">How to Play</a>
-    <a class="nav-link" href="privacy.html">Privacy</a>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+<header class="page-head" style="--lead: var(--two)">
+  <nav class="site-nav wrap" aria-label="Main">
+    <a class="brand" href="index.html"><svg viewBox="0 0 1 2" aria-hidden="true"><rect width="1" height="2" rx=".2" fill="#FFFBF2"/><g fill="#17508A"><circle cx="0.30" cy="0.26" r=".1"/><circle cx="0.70" cy="0.26" r=".1"/><circle cx="0.30" cy="0.50" r=".1"/><circle cx="0.70" cy="0.50" r=".1"/><circle cx="0.30" cy="0.74" r=".1"/><circle cx="0.70" cy="0.74" r=".1"/><circle cx="0.30" cy="1.30" r=".1"/><circle cx="0.50" cy="1.50" r=".1"/><circle cx="0.70" cy="1.70" r=".1"/></g></svg>Boneyard</a>
+    <a href="how-to-play.html" aria-current="page">How to play</a>
+    <a href="privacy.html">Privacy</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark">
+      <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
+  </nav>
+  <div class="wrap">
+    <h1>How to play</h1>
+    <p>Off-the-Spinner is a domino game for four. It takes a minute to learn and fourteen rounds to finish.</p>
   </div>
-</nav>
+</header>
 
-<div class="page">
-
-  <div class="page-header">
-    <h1>How to Play</h1>
-    <p>Off-the-Spinner Dominoes for 4 players — rules, scoring, and match structure.</p>
-  </div>
-
-  <!-- Overview -->
-  <div class="card" style="margin-bottom:24px;">
-    <h2 class="section-title">Overview</h2>
-    <p style="color:var(--ink);margin-bottom:16px;">
-      Off-the-Spinner is a 4-player domino game played over 14 rounds. Each round is built around a different <strong>double domino</strong> called the <em>spinner</em>. Players score points based on how many pip dots remain in their hand when someone goes out. After all 14 rounds, the player with the <strong>lowest</strong> total score wins.
-    </p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
-      <div style="background:var(--bg);border-radius:8px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <div style="height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;"><span style="font-size:28px;">👥</span></div>
-        <div style="font-weight:700;font-size:15px;">4 Players</div>
-        <div style="font-size:12px;color:var(--muted);">Exactly 4 required</div>
-      </div>
-      <div style="background:var(--bg);border-radius:8px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <div style="height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;" aria-hidden="true">
-          <div class="domino-h">
-            <div class="domino-h-half">
-              <div class="pip"></div><div class="pip"></div><div class="pip"></div>
-              <span></span><span></span><span></span>
-              <div class="pip"></div><div class="pip"></div><div class="pip"></div>
-            </div>
-            <div class="domino-h-div"></div>
-            <div class="domino-h-half">
-              <div class="pip"></div><div class="pip"></div><div class="pip"></div>
-              <span></span><span></span><span></span>
-              <div class="pip"></div><div class="pip"></div><div class="pip"></div>
-            </div>
-          </div>
-        </div>
-        <div style="font-weight:700;font-size:15px;">Double-Six Set</div>
-        <div style="font-size:12px;color:var(--muted);">28 tiles total</div>
-      </div>
-      <div style="background:var(--bg);border-radius:8px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <div style="height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;"><span style="font-size:28px;">🔁</span></div>
-        <div style="font-weight:700;font-size:15px;">14 Rounds</div>
-        <div style="font-size:12px;color:var(--muted);">Per match</div>
-      </div>
-      <div style="background:var(--bg);border-radius:8px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;">
-        <div style="height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;"><span style="font-size:28px;">🏆</span></div>
-        <div style="font-weight:700;font-size:15px;">Lowest Score Wins</div>
-        <div style="font-size:12px;color:var(--muted);">After all 14 rounds</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- What you need -->
-  <div class="card" style="margin-bottom:24px;">
-    <h2 class="section-title">What You Need</h2>
-    <ul class="card-list">
-      <li>One <strong>double-six domino set</strong> — 28 tiles numbered 0–0 through 6–6</li>
-      <li>Exactly <strong>4 players</strong></li>
-      <li>A flat surface to play on</li>
-      <li>The <strong>Boneyard app</strong> to track scores automatically</li>
+<div class="wrap reading">
+  <nav class="contents" aria-label="On this page">
+    <ul>
+      <li><a href="#goal">The goal</a></li>
+      <li><a href="#setup">Setting up</a></li>
+      <li><a href="#opening">Opening a round</a></li>
+      <li><a href="#turn">Your turn</a></li>
+      <li><a href="#knocking">Knocking</a></li>
+      <li><a href="#ending">Ending a round</a></li>
+      <li><a href="#scoring">Scoring a round</a></li>
+      <li><a href="#tips">Playing well</a></li>
+      <li><a href="#words">Words to know</a></li>
     </ul>
-    <div class="callout" style="margin-top:16px;">
-      A standard double-six set has 28 tiles. With 4 players each drawing 7 tiles, every tile is dealt — there is no boneyard pile left over at the start. This is where the game (and the app) get their name.
-    </div>
-  </div>
+  </nav>
+  <main>
+    <section>
+      <h2 id="goal">The goal</h2>
+      <p>Get rid of your tiles before anyone else does. Whatever you still hold when a round ends counts against you.</p>
+      <p>A match is 14 rounds. The lowest total score wins.</p>
+    </section>
+    <section>
+      <h2 id="setup">Setting up</h2>
+      <p>You need exactly four players and a double-six set, which has 28 tiles.</p>
+      <p>One player is the shaker: they mix the tiles face down. Everyone takes seven and keeps them hidden, so there is no pile left to draw from.</p>
+      <p>If anyone is dealt four or more doubles, all tiles are mixed and dealt again.</p>
+      <p>The next player clockwise is the shaker for the next round.</p>
+    </section>
+    <section>
+      <h2 id="opening">Opening a round</h2>
+      <p>Every round has its own double, called the spinner. The doubles run from 6 down to blank in round 7, then from blank in round 8 back up to 6.</p>
+      <ol class="round-track">
+    <li data-round="6"><span aria-label="Round 1: double 6">1</span></li>
+    <li data-round="5"><span aria-label="Round 2: double 5">2</span></li>
+    <li data-round="4"><span aria-label="Round 3: double 4">3</span></li>
+    <li data-round="3"><span aria-label="Round 4: double 3">4</span></li>
+    <li data-round="2"><span aria-label="Round 5: double 2">5</span></li>
+    <li data-round="1"><span aria-label="Round 6: double 1">6</span></li>
+    <li data-round="0"><span aria-label="Round 7: double blank">7</span></li>
+    <li data-round="0"><span aria-label="Round 8: double blank">8</span></li>
+    <li data-round="1"><span aria-label="Round 9: double 1">9</span></li>
+    <li data-round="2"><span aria-label="Round 10: double 2">10</span></li>
+    <li data-round="3"><span aria-label="Round 11: double 3">11</span></li>
+    <li data-round="4"><span aria-label="Round 12: double 4">12</span></li>
+    <li data-round="5"><span aria-label="Round 13: double 5">13</span></li>
+    <li data-round="6"><span aria-label="Round 14: double 6">14</span></li>
+      </ol>
+      <p>Whoever holds the spinner puts it in the middle of the table. Play then goes clockwise.</p>
+    </section>
+    <section>
+      <h2 id="turn">Your turn</h2>
+      <p>Each player builds their own chain out from one side of the spinner. Play one tile that matches the number at the end of your chain. The other half of that tile is the new end.</p>
+      <p>A blank counts as 0 and only matches another blank.</p>
+      <figure class="felt">
+        <div class="tiles"><span class="tile" data-tile="66">6-6</span><span class="tile flat" data-tile="64">6-4</span><span class="tile flat" data-tile="41">4-1</span><span class="tile flat" data-tile="15">1-5</span></div>
+        <figcaption>The 6-4 matches the spinner, the 4-1 matches the 4, and the 5-1 matches the 1. The next tile needs a 5.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2 id="knocking">Knocking</h2>
+      <p>If none of your tiles fits an open chain, you knock and skip your turn. Your chain is now open to everyone.</p>
+      <p>On your turn you may play on the chain of anyone who has knocked, even when a tile fits your own.</p>
+      <p>As soon as you play a tile anywhere, you are no longer knocked and your chain is yours alone again.</p>
+    </section>
+    <section>
+      <h2 id="ending">Ending a round</h2>
+      <p>The round ends the moment someone plays their last tile. That player scores 0. Everyone else scores one point for each dot left in their hand.</p>
+      <h3>Two rare endings</h3>
+      <p><strong>Whole hand.</strong> If the player with the spinner can lay all seven tiles in one chain, they may do it at once. They score 0 and everyone else counts a full hand.</p>
+      <p><strong>Locked round.</strong> If all four players have knocked and nobody can play, the round is over. Nobody wins it and everyone scores what they hold.</p>
+    </section>
+    <section>
+      <h2 id="scoring">Scoring a round</h2>
+      <p>Here Alice went out, and the others count their dots.</p>
+      <table class="scores">
+        <thead><tr><th scope="col">Player</th><th scope="col">Still holding</th><th scope="col">Score</th></tr></thead>
+        <tbody>
+          <tr><td>Alice</td><td>Nothing</td><td>0</td></tr>
+          <tr><td>Bob</td><td><span class="tile flat" data-tile="43">4-3</span> <span class="tile flat" data-tile="21">2-1</span></td><td>10</td></tr>
+          <tr><td>Carol</td><td><span class="tile flat" data-tile="65">6-5</span></td><td>11</td></tr>
+          <tr><td>David</td><td><span class="tile flat" data-tile="66">6-6</span> <span class="tile flat" data-tile="42">4-2</span></td><td>18</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2 id="tips">Playing well</h2>
+      <p>Play heavy tiles early. If someone goes out suddenly, you want to be holding blanks and ones.</p>
+      <p>Try to keep a mix of numbers, so that you can follow your chain wherever it goes.</p>
+    </section>
+    <section>
+      <h2 id="words">Words to know</h2>
+      <dl>
+        <dt>Spinner</dt><dd>The double that opens a round. Chains run from all four of its sides.</dd>
+        <dt>Shaker</dt><dd>The player who mixes and deals the tiles. The job moves clockwise each round.</dd>
+        <dt>Pip</dt><dd>One dot on a tile. A 4-3 has seven.</dd>
+        <dt>Go out</dt><dd>To play your last tile, which ends the round.</dd>
+        <dt>Knock</dt><dd>To skip your turn because nothing fits. Your chain opens to everyone until you play again.</dd>
+        <dt>Boneyard</dt><dd>In other domino games, the pile of tiles you draw from. This game deals every tile, so the only Boneyard at the table is the app.</dd>
+      </dl>
+    </section>
+  </main>
+</div>
 
-  <!-- Round Structure -->
-  <div class="card" style="margin-bottom:24px;">
-    <h2 class="section-title">The 14-Round Spinner Sequence</h2>
-    <p style="color:var(--ink);margin-bottom:16px;">
-      Each round is defined by a specific <strong>double domino</strong> — the <em>spinner</em>. The sequence goes from Double-6 down to Double-0 over 7 rounds, then back up to Double-6 over the next 7 rounds. The Boneyard app displays the spinner for the current round automatically.
-    </p>
-    <div class="spinner-grid">
-      <div class="spinner-cell"><div class="round-num">Rd 1</div><div class="double-val">6</div><div style="font-size:10px;opacity:.6">Double-6</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 2</div><div class="double-val">5</div><div style="font-size:10px;opacity:.6">Double-5</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 3</div><div class="double-val">4</div><div style="font-size:10px;opacity:.6">Double-4</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 4</div><div class="double-val">3</div><div style="font-size:10px;opacity:.6">Double-3</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 5</div><div class="double-val">2</div><div style="font-size:10px;opacity:.6">Double-2</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 6</div><div class="double-val">1</div><div style="font-size:10px;opacity:.6">Double-1</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 7</div><div class="double-val">0</div><div style="font-size:10px;opacity:.6">Double-0</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 8</div><div class="double-val">0</div><div style="font-size:10px;opacity:.6">Double-0</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 9</div><div class="double-val">1</div><div style="font-size:10px;opacity:.6">Double-1</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 10</div><div class="double-val">2</div><div style="font-size:10px;opacity:.6">Double-2</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 11</div><div class="double-val">3</div><div style="font-size:10px;opacity:.6">Double-3</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 12</div><div class="double-val">4</div><div style="font-size:10px;opacity:.6">Double-4</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 13</div><div class="double-val">5</div><div style="font-size:10px;opacity:.6">Double-5</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 14</div><div class="double-val">6</div><div style="font-size:10px;opacity:.6">Double-6</div></div>
-    </div>
-  </div>
-
-  <!-- The Shaker -->
-  <div class="card" style="margin-bottom:24px;">
-    <h2 class="section-title">The Shaker</h2>
-    <p style="color:var(--ink);margin-bottom:16px;">
-      The <strong>shaker</strong> is the player who shuffles ("shakes") all 28 tiles face-down and deals them out at the start of each round. The role rotates clockwise through all 4 players, advancing one seat each round.
-    </p>
-    <div class="callout tip">
-      <strong>Tip:</strong> Before starting a match, use the Boneyard app's setup screen to pick who shakes first. The app will then display the shaker for every subsequent round automatically.
-    </div>
-
-    <h3 style="font-size:16px;font-weight:700;margin:20px 0 10px;">Shaker rotation example (Player A shakes first):</h3>
-    <table>
-      <thead><tr><th>Round</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
-      <tbody>
-        <tr><td>Shaker</td><td>A</td><td>B</td><td>C</td><td>D</td><td>A</td><td>B</td><td>C</td><td>D</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Playing a round -->
-  <div class="card" style="margin-bottom:24px;">
-    <h2 class="section-title">Playing a Round — Step by Step</h2>
-    <ol class="steps">
-      <li>
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <h3>Shuffle &amp; Deal</h3>
-          <p>The shaker turns all 28 tiles face-down and mixes them thoroughly. Each player then draws exactly 7 tiles and stands them up so only they can see their own tiles.</p>
-          <div class="callout" style="margin-top:10px;">
-            <strong>4-Doubles Reshake:</strong> After drawing, if any player finds they have <strong>4 or more doubles</strong> in their hand, all tiles must be returned, reshaken by the shaker, and redealt. Repeat until no player holds 4 or more doubles before play begins.
-          </div>
-        </div>
-      </li>
-      <li>
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <h3>Find the Spinner</h3>
-          <p>The player who holds the round's spinner (the required double) places it face-up in the center of the table to start the chain. For example, in Round 1 the spinner is Double-6 — whoever holds [6|6] plays it first.</p>
-          <p style="margin-top:8px;">All 28 tiles are dealt, so someone always has it.</p>
-          <div class="callout tip" style="margin-top:10px;">
-            <strong>Full Hand Play:</strong> If the spinner holder can play <em>all 7 of their tiles</em> in a single turn — every tile in their hand connects and can be laid down at once — they may do so immediately. The round ends on the spot: the spinner holder scores 0, and every other player scores the full pip count of every tile remaining in their hand.
-          </div>
-        </div>
-      </li>
-      <li>
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <h3>Play Off the Spinner</h3>
-          <p>Play moves clockwise starting from the player to the left of whoever played the spinner. The spinner extends in all four directions, and each player builds their own chain out from one side. On your turn, play one tile that matches the end of an open chain. (All tiles were dealt at the start, so there is no boneyard to draw from during a round.)</p>
-
-          <div style="margin-top:16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:14px;">
-            <div style="background:var(--chrome);color:var(--ivory);padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;">
-              Which chains are open to you
-            </div>
-            <div style="padding:12px 14px;border-bottom:1px solid var(--border);color:var(--ink);">
-              <span style="display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:50px;margin-bottom:7px;">Your own chain, and any knocked player's</span><br>
-              You may play on a knocked player's chain even when you have a tile that fits your own.
-            </div>
-            <div style="padding:12px 14px;background:var(--bg);color:var(--ink);">
-              <span style="display:inline-block;background:var(--chrome);color:var(--ivory);font-size:11px;font-weight:700;padding:2px 9px;border-radius:50px;margin-bottom:7px;">Nothing you hold fits</span><br>
-              You become <strong>knocked</strong>. Your turn is skipped, and the other three players may build on <em>your</em> chain too.
-            </div>
-          </div>
-          <p style="margin-top:10px;font-size:13px;color:var(--muted);">As soon as a knocked player plays a tile anywhere, they are no longer knocked and their chain is theirs alone again.</p>
-        </div>
-      </li>
-      <li>
-        <div class="step-num">4</div>
-        <div class="step-body">
-          <h3>Go Out</h3>
-          <p>The round ends the moment any player plays their last tile. That player is the <strong>round winner</strong> and scores <strong>0 points</strong> for the round.</p>
-        </div>
-      </li>
-      <li>
-        <div class="step-num">5</div>
-        <div class="step-body">
-          <h3>Locked Round</h3>
-          <p>A round becomes <strong>locked</strong> when every player is knocked and no one can make any play anywhere on the table. When this happens:</p>
-          <div class="callout warn" style="margin-top:10px;">
-            The round ends immediately — there is <strong>no round winner</strong>. Every player scores the pip count of the tiles remaining in their hand.
-          </div>
-        </div>
-      </li>
-      <li>
-        <div class="step-num">6</div>
-        <div class="step-body">
-          <h3>Score the Round</h3>
-          <p>Every player who did not go out counts the total number of pips (dots) on all tiles still in their hand. That pip count is their score for the round. Scores are entered into the Boneyard app and added to each player's running total.</p>
-        </div>
-      </li>
-    </ol>
-  </div>
-
-  <!-- Scoring -->
-  <div class="card" style="margin-bottom:24px;">
-    <h2 class="section-title">Scoring</h2>
-    <p style="color:var(--ink);margin-bottom:16px;">
-      Lower is better. At the end of each round you count the pips remaining in your hand and record that number. The goal is to minimize your cumulative total across all 14 rounds.
-    </p>
-    <table>
-      <thead>
-        <tr><th>Situation</th><th>Score for the round</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>You go out first (play your last tile)</td><td><strong>0</strong> — round winner</td></tr>
-        <tr><td>You have tiles left when someone goes out</td><td>Total pip count of your remaining tiles</td></tr>
-        <tr><td>Spinner holder plays full hand (all 7 tiles at once)</td><td>Spinner holder: <strong>0</strong>; all others: full pip count of their entire hand</td></tr>
-        <tr><td>Round is locked (no one can play)</td><td>No winner — every player scores the pip count of their remaining tiles</td></tr>
-      </tbody>
-    </table>
-
-    <h3 style="font-size:16px;font-weight:700;margin:24px 0 10px;">Example round</h3>
-    <table>
-      <thead><tr><th>Player</th><th>Tiles remaining</th><th>Pip total</th><th>Round score</th></tr></thead>
-      <tbody>
-        <tr><td>Alice</td><td>— (went out first)</td><td>—</td><td><strong>0</strong> 🏆</td></tr>
-        <tr><td>Bob</td><td>[3|4], [2|1]</td><td>3+4+2+1 = 10</td><td><strong>10</strong></td></tr>
-        <tr><td>Carol</td><td>[6|5]</td><td>6+5 = 11</td><td><strong>11</strong></td></tr>
-        <tr><td>David</td><td>[6|6], [4|2]</td><td>6+6+4+2 = 18</td><td><strong>18</strong></td></tr>
-      </tbody>
-    </table>
-
-    <div class="callout warn" style="margin-top:16px;">
-      <strong>Score range:</strong> Each round score can be anywhere from 0 (went out) to as high as all your remaining tiles allow. The app accepts any non-negative whole number up to 999 per round.
-    </div>
-  </div>
-
-  <!-- Winning -->
-  <div class="card" style="margin-bottom:24px;">
-    <h2 class="section-title">Winning the Match</h2>
-    <p style="color:var(--ink);margin-bottom:16px;">
-      After all 14 rounds have been played and scored, the player with the <strong>lowest cumulative score</strong> wins the match. The Boneyard app keeps a running standings board throughout the game so everyone can see the leaderboard at any time.
-    </p>
-    <div class="callout tip">
-      <strong>Strategy note:</strong> Because the spinner sequence repeats (Double-0 appears twice, and both Double-6 rounds bookend the match), high-value tiles become dangerous in later rounds. Dumping your high pips early is key.
-    </div>
-  </div>
-
-  <!-- Quick Reference -->
-  <div class="card" style="margin-bottom:24px;">
-    <h2 class="section-title">Quick Reference</h2>
-    <table>
-      <thead><tr><th>Rule</th><th>Value</th></tr></thead>
-      <tbody>
-        <tr><td>Players</td><td>Exactly 4</td></tr>
-        <tr><td>Domino set</td><td>Double-six (28 tiles)</td></tr>
-        <tr><td>Tiles per player</td><td>7 (all dealt at start)</td></tr>
-        <tr><td>Rounds per match</td><td>14</td></tr>
-        <tr><td>Spinner sequence</td><td>6 → 5 → 4 → 3 → 2 → 1 → 0 → 0 → 1 → 2 → 3 → 4 → 5 → 6</td></tr>
-        <tr><td>Shaker rotation</td><td>Clockwise, advances one seat each round</td></tr>
-        <tr><td>Round winner score</td><td>0 (goes out first)</td></tr>
-        <tr><td>Other players score</td><td>Sum of pips on tiles still in hand</td></tr>
-        <tr><td>4 doubles in hand</td><td>Reshake and redeal before play starts</td></tr>
-        <tr><td>Spinner holder plays all 7 tiles</td><td>Spinner holder scores 0; others score full hand pip count</td></tr>
-        <tr><td>Locked round</td><td>No winner; all players score their remaining pip count</td></tr>
-        <tr><td>Match winner</td><td>Lowest cumulative score after round 14</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Glossary -->
-  <div class="card" style="margin-bottom:40px;">
-    <h2 class="section-title">Glossary</h2>
-    <dl class="glossary">
-      <div>
-        <dt>Spinner</dt>
-        <dd>The double domino that opens a round (e.g., [6|6] in Round 1). It can be extended in all four directions at the start.</dd>
-      </div>
-      <div>
-        <dt>Shaker</dt>
-        <dd>The player who shuffles and deals the tiles for that round. Rotates clockwise each round.</dd>
-      </div>
-      <div>
-        <dt>Pip</dt>
-        <dd>A single dot on a domino face. A [4|3] tile has 7 pips total.</dd>
-      </div>
-      <div>
-        <dt>Go out</dt>
-        <dd>Playing your last tile, which ends the round. Going out earns 0 points for that round.</dd>
-      </div>
-      <div>
-        <dt>Boneyard</dt>
-        <dd>In standard domino games, the boneyard is the pile of undealt tiles you draw from. In Off-the-Spinner, all tiles are dealt at the start — no boneyard remains. The game (and this app) take their name from that pile.</dd>
-      </div>
-      <div>
-        <dt>Knocked</dt>
-        <dd>A player with no tile that fits their own chain or any knocked player's chain. They skip their turn, and anyone may play on their chain until they play a tile again.</dd>
-      </div>
-      <div>
-        <dt>Locked round</dt>
-        <dd>A round in which every player is knocked and no tile can be played anywhere. The round ends immediately with no winner — every player scores the pips remaining in their hand.</dd>
-      </div>
-      <div>
-        <dt>Running total</dt>
-        <dd>Each player's cumulative score across all rounds played so far.</dd>
-      </div>
-    </dl>
-  </div>
-
-  <div style="text-align:center;padding:20px 0 40px;">
-    <a href="index.html" class="btn btn-primary" style="background:var(--chrome);color:var(--ivory);">← Back to Home</a>
-  </div>
-
-</div><!-- .page -->
-
-<footer>
-  <div class="footer-links">
+<footer class="site-foot">
+  <div class="wrap">
+    <p>© 2026 Boneyard</p>
     <a href="index.html">Home</a>
-    <a href="how-to-play.html">How to Play</a>
-    <a href="privacy.html">Privacy Policy</a>
+    <a href="how-to-play.html">How to play</a>
+    <a href="privacy.html">Privacy</a>
   </div>
-  <p>© 2025 Boneyard. All data stays on your device.</p>
 </footer>
-
-<script>
-  (function(){
-    var t=document.getElementById('theme-toggle');
-    if(t)t.addEventListener('click',function(){
-      var d=document.documentElement,dark=d.getAttribute('data-theme')==='dark';
-      if(dark){d.removeAttribute('data-theme');localStorage.setItem('boneyard-theme','light');}
-      else{d.setAttribute('data-theme','dark');localStorage.setItem('boneyard-theme','dark');}
-    });
-  }());
-</script>
 </body>
 </html>
