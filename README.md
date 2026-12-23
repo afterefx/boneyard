@@ -2,11 +2,21 @@
 
 A 4-player domino score-tracking app for Off-the-Spinner / Double-Six games. Tracks shaker rotation, spinner rounds, and cumulative scores across all 14 rounds so you can focus on the game.
 
+**Website:** [afterefx.github.io/boneyard](https://afterefx.github.io/boneyard/)
+
 Available on [iOS](https://github.com/afterefx/boneyard-ios) and [Android](https://github.com/afterefx/boneyard-android).
 
 ## Website
 
-The project website (landing page, game rules, privacy policy) is hosted on GitHub Pages. The HTML and CSS files live at the repo root (`index.html`, `how-to-play.html`, `privacy.html`, `style.css`).
+The project website (landing page, game rules, privacy policy) is hosted on GitHub Pages. The site has no build step. Its files live at the repo root:
+
+- `index.html`, `how-to-play.html`, `privacy.html`: the pages
+- `style.css`: all styles. Colors come from the app (`ThemeColors.swift`), and anything about a round takes the color of its double
+- `site.js`: theme switch, domino drawing, and the short hand on the home page
+- `fonts/`: Hanken Grotesk (SIL Open Font License), hosted here so the site makes no third-party requests. Apple devices use their own rounded system font instead
+- `screenshots/`: captures of the real apps, 720 px wide WebP
+
+Preview with `python3 -m http.server`. When a game rule changes, update `how-to-play.html` to match the rules text in the apps.
 
 ## Features
 

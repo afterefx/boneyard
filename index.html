@@ -2,199 +2,127 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <script>(function(){var s=localStorage.getItem('boneyard-theme');if(s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}());</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boneyard — Domino Score Tracker</title>
-  <meta name="description" content="Boneyard is a free mobile app for tracking scores in 4-player domino games. Available on iOS and Android." />
+  <script>(function(){var s=null;try{s=localStorage.getItem('boneyard-theme');}catch(e){}if(s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}());</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boneyard: score and play four-player dominoes</title>
+  <meta name="description" content="Boneyard keeps score for a 14-round game of Off-the-Spinner dominoes, or deals you in against three bots. For iPhone and Android." />
+  <meta name="theme-color" content="#17508A" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preload" href="fonts/hanken_grotesk.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="style.css" />
+  <script src="site.js" defer></script>
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="index.html">
-      <div class="nav-domino" aria-hidden="true">
-        <div class="nav-domino-half"><div class="pip"></div><span></span><div class="pip"></div><div class="pip"></div><span></span><div class="pip"></div><div class="pip"></div><span></span><div class="pip"></div></div>
-        <div style="height:1px;background:rgba(26,26,26,0.3);width:80%;"></div>
-        <div class="nav-domino-half"><span></span><span></span><div class="pip"></div><span></span><div class="pip"></div><span></span><div class="pip"></div><span></span><span></span></div>
-      </div>
-      Boneyard
-    </a>
-    <a class="nav-link active" href="index.html">Home</a>
-    <a class="nav-link" href="how-to-play.html">How to Play</a>
-    <a class="nav-link" href="privacy.html">Privacy</a>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+<header class="table">
+  <nav class="site-nav wrap" aria-label="Main">
+    <a class="brand" href="index.html"><svg viewBox="0 0 1 2" aria-hidden="true"><rect width="1" height="2" rx=".2" fill="#FFFBF2"/><g fill="#17508A"><circle cx="0.30" cy="0.26" r=".1"/><circle cx="0.70" cy="0.26" r=".1"/><circle cx="0.30" cy="0.50" r=".1"/><circle cx="0.70" cy="0.50" r=".1"/><circle cx="0.30" cy="0.74" r=".1"/><circle cx="0.70" cy="0.74" r=".1"/><circle cx="0.30" cy="1.30" r=".1"/><circle cx="0.50" cy="1.50" r=".1"/><circle cx="0.70" cy="1.70" r=".1"/></g></svg>Boneyard</a>
+    <a href="how-to-play.html">How to play</a>
+    <a href="privacy.html">Privacy</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark">
+      <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
-  </div>
-</nav>
-
-<!-- Hero -->
-<div class="hero">
-  <div class="hero-domino" aria-hidden="true">
-    <div class="hero-domino-half">
-      <div class="pip"></div><span></span><div class="pip"></div>
-      <div class="pip"></div><span></span><div class="pip"></div>
-      <div class="pip"></div><span></span><div class="pip"></div>
+  </nav>
+  <div class="table-inner wrap">
+    <div class="pitch">
+      <h1>You play the dominoes. Boneyard keeps score.</h1>
+      <p>A scorekeeper for Off-the-Spinner, the four-player domino game. Nobody around tonight? Play three bots.</p>
+      <p class="soon">Coming soon to iPhone and Android.</p>
     </div>
-    <hr />
-    <div class="hero-domino-half">
-      <span></span><span></span><div class="pip"></div>
-      <span></span><div class="pip"></div><span></span>
-      <div class="pip"></div><span></span><span></span>
+    <div>
+      <svg class="board" id="board" viewBox="-3.7 -4.3 9.5 8.2" role="img" aria-label="A domino table with the double 6 in the middle and one chain for each of four players"></svg>
+      <p class="turn" id="turn" role="status"></p>
+      <div class="hand" id="hand" role="group" aria-label="Your tiles"></div>
+      <noscript><p>Turn on JavaScript to play a short hand here, or read <a href="how-to-play.html" style="color:inherit">how to play</a>.</p></noscript>
     </div>
   </div>
-  <h1>Boneyard</h1>
-  <p class="tagline">Digital score-keeping for 4-player domino games</p>
-  <div class="btn-row" style="display:none;">
-    <a class="btn btn-primary" href="#">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-      Download on iOS
-    </a>
-    <a class="btn btn-secondary" href="#">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.18 23.76c.3.17.64.21.96.1l12.5-7.21-2.69-2.69-10.77 9.8zm16.87-11.94L17.03 10 14.3 7.27 4.12.35C3.8.14 3.43.1 3.1.28c-.48.27-.59.79-.59 1.23v20.97c0 .44.15.95.59 1.23.32.19.67.19.98.02l2.55-1.47 10.42-9.44zM3.54.55l12.5 7.21-2.69 2.69L3.07.65c.16-.05.32-.08.47-.1zm16.64 9.5l-2.27-1.3-2.68 2.69 2.68 2.69 2.3-1.33c.65-.38.65-1.38-.03-1.75z"/></svg>
-      Get it on Android
-    </a>
-  </div>
-</div>
+</header>
 
-<!-- Features -->
-<div class="page">
-
-  <h2 class="section-title center" style="margin-bottom:24px;">Everything you need at the table</h2>
-
-  <div class="features">
-    <div class="feature-card">
-      <span class="feature-icon">🎯</span>
-      <h3>Automatic Round Tracking</h3>
-      <p>Boneyard follows the 14-round Off-the-Spinner sequence automatically — Double-6 down to Double-0 and back. No setup required.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">👑</span>
-      <h3>Shaker Rotation</h3>
-      <p>Tracks whose turn it is to shake and deal each round. No more arguments about who dealt last.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">📊</span>
-      <h3>Live Standings</h3>
-      <p>Running totals and a collapsible standings board update instantly after every round so everyone knows where they stand.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">⏸️</span>
-      <h3>Pause &amp; Resume</h3>
-      <p>Need a break? Pause mid-game and pick up exactly where you left off. Multiple games can be in progress at once.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">🎨</span>
-      <h3>Personalized Players</h3>
-      <p>Pick from 20 avatar icons and dial in any color with a full HSV color wheel. Every player looks distinct at the table.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">⚡</span>
-      <h3>Quick Start Tables</h3>
-      <p>Save a player lineup as a named table and launch your next game in one tap from the home screen.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">🙈</span>
-      <h3>Hidden Score Mode</h3>
-      <p>Toggle off the live standings to keep everyone in suspense until the final round is complete.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">🕰️</span>
-      <h3>Full Game History</h3>
-      <p>Every completed game is saved with a round-by-round score breakdown. Review past matches anytime.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">🔒</span>
-      <h3>100% Private</h3>
-      <p>Your history lives on your device. No accounts, no ads. Only a game you choose to share goes online, for about a day.</p>
-    </div>
-  </div>
-
-  <!-- Screenshots -->
-  <div class="card" style="margin-bottom:40px;">
-    <h2 class="section-title">See it in action</h2>
-    <p style="color:var(--muted);font-size:14px;margin-bottom:24px;">Track every round, view live standings, and manage the full 14-round match — right from your phone.</p>
-    <div style="display:flex;gap:32px;justify-content:center;align-items:flex-start;flex-wrap:wrap;">
-      <div style="text-align:center;">
-        <img src="screenshots/ios_home.png" alt="Boneyard home screen on iOS" style="max-width:160px;width:100%;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.18);border:1px solid var(--border);">
-        <p style="margin-top:10px;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;">iOS</p>
+<main class="wrap">
+  <div class="panels">
+    <section class="panel panel-score">
+      <div class="words">
+        <h2>Put the notepad away</h2>
+        <p>Type what each player is holding when the round ends. Boneyard adds it up, says who shakes next and which double opens, and takes on that double’s color.</p>
+        <p>Got one wrong? Go back to any round and fix it.</p>
       </div>
-      <div style="text-align:center;">
-        <img src="screenshots/android_home.png" alt="Boneyard home screen on Android" style="max-width:160px;width:100%;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.18);border:1px solid var(--border);">
-        <p style="margin-top:10px;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;">Android</p>
+      <div class="phones">
+        <div class="phone android"><img src="screenshots/score-entry.webp" width="720" height="1600" loading="lazy" alt="Entering four players’ scores for round 11 in Boneyard" /></div>
+        <div class="phone android"><img src="screenshots/summary.webp" width="720" height="1600" loading="lazy" alt="The final standings of a finished match, with the winner on top" /></div>
       </div>
+    </section>
+    <section class="panel panel-bots">
+      <h2>Short a few players?</h2>
+      <p>Rosa, Walt and June are always free. Play them for a full match, on easy or hard.</p>
+      <div class="phones"><div class="phone android"><img src="screenshots/bots.webp" width="720" height="1600" loading="lazy" alt="A round against three bots, with a chain running from each side of the double 2" /></div></div>
+    </section>
+    <section class="panel panel-learn">
+      <h2>Never played before?</h2>
+      <p>One guided round teaches you the game, tile by tile, on the same table you’ll play on.</p>
+      <div class="phones"><div class="phone android"><img src="screenshots/learn.webp" width="720" height="1600" loading="lazy" alt="A step of the guided round, asking the learner to match the 6" /></div></div>
+    </section>
+  </div>
+
+  <section class="also">
+    <div class="phones">
+      <div class="phone"><img src="screenshots/iphone-home.webp" width="720" height="1566" loading="lazy" alt="Boneyard’s home screen on an iPhone, with a game in progress and a saved table" /></div>
+      <div class="phone android"><img src="screenshots/android-home.webp" width="720" height="1600" loading="lazy" alt="The same home screen on an Android phone" /></div>
     </div>
-  </div>
-
-  <!-- How the rounds work (teaser) -->
-  <div class="card" style="margin-bottom:40px;">
-    <h2 class="section-title">The 14-Round Spinner Sequence</h2>
-    <p style="color:var(--muted);margin-bottom:20px;font-size:14px;">Each round opens with a different double domino — the spinner. Boneyard tracks the sequence for you.</p>
-    <div class="spinner-grid">
-      <div class="spinner-cell"><div class="round-num">Rd 1</div><div class="double-val">6</div><div style="font-size:10px;opacity:.6">Double-6</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 2</div><div class="double-val">5</div><div style="font-size:10px;opacity:.6">Double-5</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 3</div><div class="double-val">4</div><div style="font-size:10px;opacity:.6">Double-4</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 4</div><div class="double-val">3</div><div style="font-size:10px;opacity:.6">Double-3</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 5</div><div class="double-val">2</div><div style="font-size:10px;opacity:.6">Double-2</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 6</div><div class="double-val">1</div><div style="font-size:10px;opacity:.6">Double-1</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 7</div><div class="double-val">0</div><div style="font-size:10px;opacity:.6">Double-0</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 8</div><div class="double-val">0</div><div style="font-size:10px;opacity:.6">Double-0</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 9</div><div class="double-val">1</div><div style="font-size:10px;opacity:.6">Double-1</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 10</div><div class="double-val">2</div><div style="font-size:10px;opacity:.6">Double-2</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 11</div><div class="double-val">3</div><div style="font-size:10px;opacity:.6">Double-3</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 12</div><div class="double-val">4</div><div style="font-size:10px;opacity:.6">Double-4</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 13</div><div class="double-val">5</div><div style="font-size:10px;opacity:.6">Double-5</div></div>
-      <div class="spinner-cell"><div class="round-num">Rd 14</div><div class="double-val">6</div><div style="font-size:10px;opacity:.6">Double-6</div></div>
+    <div>
+    <h2>Made for the same four people, every week</h2>
+    <dl>
+      <div><dt>Start with your regulars</dt><dd>Save your table once and set up the next match from the home screen.</dd></div>
+      <div><dt>Stop whenever</dt><dd>Pause mid-match and pick up at the same round, even weeks later.</dd></div>
+      <div><dt>Everyone scores their own</dt><dd>Share a code, and each player enters their score from their own phone.</dd></div>
+      <div><dt>Hide the standings</dt><dd>Keep the totals secret until the last round is in.</dd></div>
+      <div><dt>Settle old arguments</dt><dd>Every finished match is saved, round by round.</dd></div>
+      <div><dt>Look like yourself</dt><dd>Twenty icons, and any color you like.</dd></div>
+      <div><dt>Play in the dark</dt><dd>Light, slate and pure black themes, or follow your phone.</dd></div>
+    </dl>
     </div>
-    <p style="margin-top:16px;font-size:14px;">
-      <a href="how-to-play.html">Learn the full game rules →</a>
-    </p>
+  </section>
+
+  <section class="rounds">
+    <h2>Six down to blank, and back up</h2>
+    <p>Each round opens with its own double, called the spinner. Fourteen rounds later, the lowest total wins.</p>
+    <ol class="round-track">
+    <li data-round="6"><span aria-label="Round 1: double 6">1</span></li>
+    <li data-round="5"><span aria-label="Round 2: double 5">2</span></li>
+    <li data-round="4"><span aria-label="Round 3: double 4">3</span></li>
+    <li data-round="3"><span aria-label="Round 4: double 3">4</span></li>
+    <li data-round="2"><span aria-label="Round 5: double 2">5</span></li>
+    <li data-round="1"><span aria-label="Round 6: double 1">6</span></li>
+    <li data-round="0"><span aria-label="Round 7: double blank">7</span></li>
+    <li data-round="0"><span aria-label="Round 8: double blank">8</span></li>
+    <li data-round="1"><span aria-label="Round 9: double 1">9</span></li>
+    <li data-round="2"><span aria-label="Round 10: double 2">10</span></li>
+    <li data-round="3"><span aria-label="Round 11: double 3">11</span></li>
+    <li data-round="4"><span aria-label="Round 12: double 4">12</span></li>
+    <li data-round="5"><span aria-label="Round 13: double 5">13</span></li>
+    <li data-round="6"><span aria-label="Round 14: double 6">14</span></li>
+    </ol>
+  </section>
+
+  <div class="closing">
+    <section>
+      <h2>New to Off-the-Spinner?</h2>
+      <p>You need four people and a double-six set. <a href="how-to-play.html">Read how to play</a></p>
+    </section>
+    <section>
+      <h2>Your games stay on your phone</h2>
+      <p>No account, no ads, no tracking. Only a game you share goes online, for about a day. <a href="privacy.html">Read the privacy policy</a></p>
+    </section>
   </div>
+</main>
 
-  <!-- Platform info -->
-  <div class="card" style="margin-bottom:40px;">
-    <h2 class="section-title">Available on iOS &amp; Android</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
-      <div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">iOS</h3>
-        <p style="font-size:14px;color:var(--muted);">Requires iOS 17.0 or later. Built with SwiftUI and SwiftData.</p>
-      </div>
-      <div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">Android</h3>
-        <p style="font-size:14px;color:var(--muted);">Requires Android 8.0 (API 26) or later. Built with Jetpack Compose.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Links -->
-  <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;padding:20px 0;">
-    <a href="how-to-play.html" class="btn btn-primary" style="background:var(--chrome);color:var(--ivory);">How to Play →</a>
-    <a href="privacy.html" style="font-size:14px;color:var(--muted);align-self:center;">Privacy Policy</a>
-  </div>
-
-</div><!-- .page -->
-
-<footer>
-  <div class="footer-links">
+<footer class="site-foot">
+  <div class="wrap">
+    <p>© 2026 Boneyard</p>
     <a href="index.html">Home</a>
-    <a href="how-to-play.html">How to Play</a>
-    <a href="privacy.html">Privacy Policy</a>
+    <a href="how-to-play.html">How to play</a>
+    <a href="privacy.html">Privacy</a>
   </div>
-  <p>© 2025 Boneyard. Your data stays on your device unless you share a game.</p>
 </footer>
-
-<script>
-  (function(){
-    var t=document.getElementById('theme-toggle');
-    if(t)t.addEventListener('click',function(){
-      var d=document.documentElement,dark=d.getAttribute('data-theme')==='dark';
-      if(dark){d.removeAttribute('data-theme');localStorage.setItem('boneyard-theme','light');}
-      else{d.setAttribute('data-theme','dark');localStorage.setItem('boneyard-theme','dark');}
-    });
-  }());
-</script>
 </body>
 </html>
