@@ -158,7 +158,7 @@
         <div class="step-body">
           <h3>Find the Spinner</h3>
           <p>The player who holds the round's spinner (the required double) places it face-up in the center of the table to start the chain. For example, in Round 1 the spinner is Double-6 — whoever holds [6|6] plays it first.</p>
-          <p style="margin-top:8px;">If no one has the spinner, players take turns drawing additional tiles from any leftover tiles until the spinner is found. The player who draws it plays it immediately.</p>
+          <p style="margin-top:8px;">All 28 tiles are dealt, so someone always has it.</p>
           <div class="callout tip" style="margin-top:10px;">
             <strong>Full Hand Play:</strong> If the spinner holder can play <em>all 7 of their tiles</em> in a single turn — every tile in their hand connects and can be laid down at once — they may do so immediately. The round ends on the spot: the spinner holder scores 0, and every other player scores the full pip count of every tile remaining in their hand.
           </div>
@@ -168,22 +168,22 @@
         <div class="step-num">3</div>
         <div class="step-body">
           <h3>Play Off the Spinner</h3>
-          <p>Play moves clockwise starting from the player to the left of whoever played the spinner. On your turn you must play a tile that attaches to your end of the chain. The spinner extends in all four directions — each player builds out their own side. (All tiles were dealt at the start, so there is no boneyard to draw from during a round.)</p>
+          <p>Play moves clockwise starting from the player to the left of whoever played the spinner. The spinner extends in all four directions, and each player builds their own chain out from one side. On your turn, play one tile that matches the end of an open chain. (All tiles were dealt at the start, so there is no boneyard to draw from during a round.)</p>
 
           <div style="margin-top:16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:14px;">
             <div style="background:var(--chrome);color:var(--ivory);padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;">
-              If you cannot play on your side
+              Which chains are open to you
             </div>
             <div style="padding:12px 14px;border-bottom:1px solid var(--border);color:var(--ink);">
-              <span style="display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:50px;margin-bottom:7px;">A player is already knocked</span><br>
-              You may play a tile onto their chain instead of your own.
+              <span style="display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:50px;margin-bottom:7px;">Your own chain, and any knocked player's</span><br>
+              You may play on a knocked player's chain even when you have a tile that fits your own.
             </div>
             <div style="padding:12px 14px;background:var(--bg);color:var(--ink);">
-              <span style="display:inline-block;background:var(--chrome);color:var(--ivory);font-size:11px;font-weight:700;padding:2px 9px;border-radius:50px;margin-bottom:7px;">No one is knocked</span><br>
-              You become <strong>knocked</strong> — your turn is skipped and the other three players build on <em>your</em> chain until you can re-enter, either on your own chain or a knocked player's chain.
+              <span style="display:inline-block;background:var(--chrome);color:var(--ivory);font-size:11px;font-weight:700;padding:2px 9px;border-radius:50px;margin-bottom:7px;">Nothing you hold fits</span><br>
+              You become <strong>knocked</strong>. Your turn is skipped, and the other three players may build on <em>your</em> chain too.
             </div>
           </div>
-          <p style="margin-top:10px;font-size:13px;color:var(--muted);">A player returns to normal play as soon as they have a tile that fits somewhere available.</p>
+          <p style="margin-top:10px;font-size:13px;color:var(--muted);">As soon as a knocked player plays a tile anywhere, they are no longer knocked and their chain is theirs alone again.</p>
         </div>
       </li>
       <li>
@@ -306,7 +306,7 @@
       </div>
       <div>
         <dt>Knocked</dt>
-        <dd>A player who cannot play on their turn and has no knocked player to play off of. A knocked player's chain becomes available for other players to extend. A knocked player re-enters play as soon as they can place a tile somewhere on the table.</dd>
+        <dd>A player with no tile that fits their own chain or any knocked player's chain. They skip their turn, and anyone may play on their chain until they play a tile again.</dd>
       </div>
       <div>
         <dt>Locked round</dt>
