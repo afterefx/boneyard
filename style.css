@@ -137,6 +137,17 @@ a { color: var(--link); font-weight: 700; text-underline-offset: 0.18em; text-de
 .panel-score .phone + .phone { margin-top: 56px; }
 .panel-bots .phones, .panel-learn .phones { margin-block: 36px clamp(28px, 4vw, 56px); }
 
+/* The page an invite opens */
+.invite .invite-code { margin-top: 24px; font-size: clamp(3rem, 13vw, 5.5rem); font-weight: 900; line-height: 1; letter-spacing: 0.12em; }
+.invite-open {
+  display: inline-block; margin-top: 28px; padding: 18px 32px; border-radius: 18px;
+  background: var(--bone); color: #0E2A30; font-size: 1.1875rem; font-weight: 800; text-decoration: none;
+}
+.invite [hidden] { display: none; }
+.reading-plain { display: grid; gap: 36px; padding-block: clamp(40px, 6vw, 80px); }
+.reading-plain h2 { font-size: 1.5rem; }
+.reading-plain p { max-width: 60ch; margin-top: 10px; }
+
 /* Everything else the app does */
 .also { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px clamp(32px, 6vw, 88px); padding-bottom: clamp(56px, 8vw, 112px); }
 .also .phone + .phone { margin-top: 48px; }

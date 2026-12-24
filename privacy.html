@@ -5,7 +5,7 @@
   <script>(function(){var s=null;try{s=localStorage.getItem('boneyard-theme');}catch(e){}if(s==='dark'||(s===null&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}());</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy policy | Boneyard</title>
-  <meta name="description" content="Boneyard privacy policy. No accounts and no tracking. Data stays on your device unless you share a game." />
+  <meta name="description" content="Boneyard privacy policy. No accounts and no tracking. Data stays on your device unless you share a game or play online." />
   <meta name="theme-color" content="#0B6B6B" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/hanken_grotesk.ttf" as="font" type="font/ttf" crossorigin />
@@ -26,7 +26,7 @@
   </nav>
   <div class="wrap">
     <h1>Privacy policy</h1>
-    <p>No accounts, no ads and no tracking. Your games stay on your device, except one you choose to share for scoring together, which our server keeps for about a day. Last updated: December 2026.</p>
+    <p>No accounts, no ads and no tracking. Your games stay on your device, except those you share for scoring together or play online with friends. Our server keeps a shared game for about a day and an online one for up to a week after the last move. Last updated: December 2026.</p>
   </div>
 </header>
 
@@ -53,7 +53,7 @@
     </section>
     <section>
       <h2 id="data-we-collect">Data we collect</h2>
-      <p><strong>Unless you share a game, nothing leaves your device.</strong> The app has no accounts, no analytics, no crash-reporting service, and no advertising SDK.</p>
+      <p><strong>Unless you share a game or play online, nothing leaves your device.</strong> The app has no accounts, no analytics, no crash-reporting service, and no advertising SDK.</p>
 
       <p>The only data the app handles is the game data you create yourself:</p>
       <ul>
@@ -70,6 +70,15 @@
         <li>Random codes that tell the phones apart. They are not linked to you or your device</li>
       </ul>
       <p>Anyone with the game's code can see that game's player names and standings. We delete a shared game about a day after the host last had it open, or right away if the host stops sharing.</p>
+
+      <p><strong>Playing online</strong> with friends is optional too. When you start or join an online game, our server deals the tiles and checks the moves, so it stores:</p>
+      <ul>
+        <li>The name and avatar you pick for that game</li>
+        <li>The tiles, moves and scores of the game</li>
+        <li>When each phone was last connected, so the others can see who is away</li>
+        <li>Random codes that tell the phones apart. They are not linked to you or your device</li>
+      </ul>
+      <p>Anyone with the game's code can see the names at the table and what lies on it, but not the tiles in your hand. We delete an online game a week after the last move, or right away when everyone has left it.</p>
     </section>
     <section>
       <h2 id="device-permissions">Device permissions</h2>
@@ -85,17 +94,17 @@
     </section>
     <section>
       <h2 id="internet-access">Internet access</h2>
-      <p>Only shared scoring uses the internet. Everything else in the app works the same with or without a connection.</p>
+      <p>Only shared scoring and online play use the internet. Everything else in the app works the same with or without a connection.</p>
     </section>
     <section>
       <h2 id="third-party-services">Third-party services</h2>
-      <p>Shared games are stored with <a href="https://supabase.com/privacy">Supabase</a>, our hosting provider, on servers in the United States. Like any web host, it sees the IP address of phones that connect. On Android, QR codes are scanned by <a href="https://policies.google.com/privacy">Google Play services</a>, which may collect diagnostic data under Google's own policy.</p>
+      <p>Shared and online games are stored with <a href="https://supabase.com/privacy">Supabase</a>, our hosting provider, on servers in the United States. Like any web host, it sees the IP address of phones that connect. On Android, QR codes are scanned by <a href="https://policies.google.com/privacy">Google Play services</a>, which may collect diagnostic data under Google's own policy.</p>
       <p>Boneyard uses no third-party analytics, advertising, or crash reporting.</p>
       <p>The app is distributed through the Apple App Store and Google Play Store. Those platforms' own privacy policies apply to the download and purchase process, but are independent of the app itself.</p>
     </section>
     <section>
       <h2 id="children-s-privacy">Children's privacy</h2>
-      <p>Boneyard asks for no personal information and has no accounts. Player names can be nicknames, and we suggest using them for children when you share a game.</p>
+      <p>Boneyard asks for no personal information and has no accounts. Player names can be nicknames, and we suggest using them for children when you share a game or play online.</p>
     </section>
     <section>
       <h2 id="data-deletion">Data deletion</h2>
@@ -105,6 +114,7 @@
         <li><strong>Uninstall:</strong> Deleting the app from your device removes all data associated with it.</li>
       </ul>
       <p>Shared games on our server are deleted when the host taps <em>Stop Sharing</em>, abandons or deletes the game, or resets the app, and otherwise about a day after the host last had them open.</p>
+      <p>An online game, with the names and moves in it, is deleted when the last player taps <em>Leave the game</em>, and otherwise a week after the last move. Until then it remembers the name of a player who left, so they can come back to the same seat. Resetting the app leaves the game too.</p>
     </section>
     <section>
       <h2 id="data-backup">Data backup</h2>
