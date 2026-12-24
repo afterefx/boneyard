@@ -106,6 +106,7 @@ a { color: var(--link); font-weight: 700; text-underline-offset: 0.18em; text-de
 .hand { min-height: 116px; display: flex; justify-content: center; align-items: center; gap: 12px; }
 .hand button { border: 0; padding: 0; background: none; cursor: pointer; transition: transform 0.15s; }
 .hand svg { width: 52px; height: 104px; }
+.hand .slot { width: 52px; height: 104px; border: 2px solid rgba(255, 251, 242, 0.22); border-radius: 11px; }
 .hand .tile-button:hover { transform: translateY(-8px); }
 .hand .tile-button:focus-visible { outline-color: var(--bone); border-radius: 12px; }
 .hand[aria-busy="true"] .tile-button { cursor: default; transform: none; opacity: 0.6; }
@@ -221,7 +222,7 @@ a { color: var(--link); font-weight: 700; text-underline-offset: 0.18em; text-de
   .pitch h1 { font-size: 2.5rem; }
   .pitch .soon { margin-top: 10px; }
   .turn { min-height: 0; margin-top: 0; }
-  .hand svg { width: 46px; height: 92px; }
+  .hand svg, .hand .slot { width: 46px; height: 92px; }
   .panel-score .phone + .phone { margin-top: 32px; }
 }
 

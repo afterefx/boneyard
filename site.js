@@ -111,7 +111,10 @@
     }
     var hadFocus = document.activeElement === button;
     add(MINE[i]);
-    button.remove();
+    // Its slot stays empty, so the other tiles stay where they are.
+    var slot = document.createElement('span');
+    slot.className = 'slot';
+    button.replaceWith(slot);
     done++;
     drawEnd();
     drawSeats([others(done - 1), others(done - 1), others(done - 1), done]);
