@@ -8,6 +8,7 @@ on:
       - '*.css'
       - '*.js'
       - '*.svg'
+      - '*.json'
       - 'fonts/**'
       - 'screenshots/**'
   workflow_dispatch:

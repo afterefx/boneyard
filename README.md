@@ -13,6 +13,7 @@ The project website (landing page, game rules, privacy policy) is hosted on GitH
 - `index.html`, `how-to-play.html`, `privacy.html`: the pages
 - `style.css`: all styles. Colors come from the app (`ThemeColors.swift`), and anything about a round takes the color of its double
 - `site.js`: theme switch, domino drawing, and the short hand on the home page
+- `release-notes.json`: what each Android version brought, a copy of the file in the Android repo. The app reads it to say what an update brings, so publish it before that version rolls out
 - `fonts/`: Hanken Grotesk (SIL Open Font License), hosted here so the site makes no third-party requests. Apple devices use their own rounded system font instead
 - `screenshots/`: captures of the real apps, 720 px wide WebP
 

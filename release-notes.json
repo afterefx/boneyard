@@ -1,0 +1,50 @@
+[
+  {"version": "1.2", "build": 18, "notes": [
+    "All new games start behind one button: a game you score, the bots, or online.",
+    "The host can end an online game for everyone. It shows the standings so far.",
+    "When someone lays out, a banner on the table says so and waits for your Okay.",
+    "A notification reminds you when a game has waited a minute for you.",
+    "Learn to play teaches laying out.",
+    "Release notes, here and on the update banner."
+  ]},
+  {"version": "1.2", "build": 17, "notes": [
+    "Online, everyone draws from the same pile.",
+    "The host picks Easy or Hard for the bots online.",
+    "The phone vibrates when it's your turn."
+  ]},
+  {"version": "1.2", "build": 16, "notes": [
+    "Say which player you are, and your games show it.",
+    "Against Hard bots, choose whether tiles you can't play are dimmed."
+  ]},
+  {"version": "1.2", "build": 15, "notes": [
+    "Fix the shaker order in the middle of a game."
+  ]},
+  {"version": "1.2", "build": 14, "notes": [
+    "Update the app from inside it."
+  ]},
+  {"version": "1.2", "build": 13, "notes": [
+    "Shake the tiles and draw your own hand.",
+    "Online games can be joined until the tiles are dealt."
+  ]},
+  {"version": "1.2", "build": 11, "notes": [
+    "Play a full match with friends online.",
+    "Every tile in your hand has its own slot."
+  ]},
+  {"version": "1.2", "build": 10, "notes": [
+    "Score charts and more stats."
+  ]},
+  {"version": "1.2", "build": 9, "notes": [
+    "Stats for games and players.",
+    "Undo against the bots."
+  ]},
+  {"version": "1.2", "build": 7, "notes": [
+    "Chains you can't play on are dimmed.",
+    "Lay your hand end to end."
+  ]},
+  {"version": "1.2", "build": 6, "notes": [
+    "Play a full match against bots.",
+    "Learn to play with a guided round.",
+    "Everyone can score a game from their own phone.",
+    "A new look."
+  ]}
+]
