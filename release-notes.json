@@ -1,4 +1,7 @@
 [
+  {"version": "1.2", "build": 21, "notes": [
+    "The menu you get by holding a game or table on the home screen is much easier to see."
+  ]},
   {"version": "1.2", "build": 20, "notes": [
     "End a game against the bots early, from the table or by holding its tile on the home screen.",
     "Games against the bots and online now show in your history, and count in your stats when played to the end.",
