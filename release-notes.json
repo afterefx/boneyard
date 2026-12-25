@@ -1,4 +1,8 @@
 [
+  {"version": "1.2", "build": 19, "notes": [
+    "Play several online games at once. Each one waits on the home screen, which says whose turn it is.",
+    "An online game is kept for 30 days after the last move."
+  ]},
   {"version": "1.2", "build": 18, "notes": [
     "All new games start behind one button: a game you score, the bots, or online.",
     "The host can end an online game for everyone. It shows the standings so far.",
