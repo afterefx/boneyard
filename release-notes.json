@@ -1,4 +1,8 @@
 [
+  {"version": "1.2", "build": 22, "notes": [
+    "Uses less battery: an online game left open lets the screen turn off two minutes after the last move.",
+    "The app stops looking for a game code while the phone is locked."
+  ]},
   {"version": "1.2", "build": 21, "notes": [
     "The menu you get by holding a game or table on the home screen is much easier to see."
   ]},
