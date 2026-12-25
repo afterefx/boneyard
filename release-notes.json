@@ -1,4 +1,7 @@
 [
+  {"version": "1.2", "build": 23, "notes": [
+    "After a round against the bots or online, a small picture shows the table as it ended. Tap it for a closer look."
+  ]},
   {"version": "1.2", "build": 22, "notes": [
     "Uses less battery: an online game left open lets the screen turn off two minutes after the last move.",
     "The app stops looking for a game code while the phone is locked."
