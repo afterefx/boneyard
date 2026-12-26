@@ -1,4 +1,7 @@
 [
+  {"version": "1.2", "build": 25, "notes": [
+    "Dominoes look solid when they turn over, and fly from the hand to the table when they are played."
+  ]},
   {"version": "1.2", "build": 24, "notes": [
     "Count pips with the camera: hold it over a player's tiles, check the dots, and the total becomes the score. Pictures are never saved or sent."
   ]},
