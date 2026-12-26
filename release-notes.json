@@ -1,4 +1,7 @@
 [
+  {"version": "1.2", "build": 26, "notes": [
+    "Sign in with Google in Settings to have the same players, games and history on all your Android devices. It's optional, and for now only works for invited testers."
+  ]},
   {"version": "1.2", "build": 25, "notes": [
     "Dominoes look solid when they turn over, and fly from the hand to the table when they are played."
   ]},
