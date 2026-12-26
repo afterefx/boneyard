@@ -1,4 +1,7 @@
 [
+  {"version": "1.2", "build": 24, "notes": [
+    "Count pips with the camera: hold it over a player's tiles, check the dots, and the total becomes the score. Pictures are never saved or sent."
+  ]},
   {"version": "1.2", "build": 23, "notes": [
     "After a round against the bots or online, a small picture shows the table as it ended. Tap it for a closer look."
   ]},
